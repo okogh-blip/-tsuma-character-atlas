@@ -30,7 +30,7 @@ const icon=k=>'<svg aria-hidden="true" class="'+k+'" viewBox="0 0 24 24" fill="n
 all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(id,label,content,pressed)=>'<button data-act="'+id+'" aria-label="'+esc(label)+'" aria-pressed="'+pressed+'">'+content+'</button>';
-const fields={personality:'性格',age:'年齢',hair:'髪型',hairColor:'髪色',eyeColor:'瞳の色',face:'顔立ち',body:'体格',accessory:'アクセサリー',expression:'表情',scene:'シーン',clothing:'衣装'};
+const fields={personality:'性格',age:'年齢',hair:'髪型',hairColor:'髪色',eyeColor:'瞳の色',face:'顔立ち',body:'骨格・体格',accessory:'アクセサリー',expression:'表情',scene:'シーン',clothing:'衣装'};
 const keys=Object.keys(fields), roles={home:'自宅',daily:'日常着',dress:'おめかし',work:'仕事着'};
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('tsuma1.'+key))??fallback}catch{return fallback}};
 function storeLocal(key,v){try{localStorage.setItem('tsuma1.'+key,JSON.stringify(v))}catch{toast('この環境では端末に保存できません')}}
@@ -41,7 +41,8 @@ theme(read('dark',matchMedia('(prefers-color-scheme: dark)').matches));
 $('#dark').onclick=()=>{const d=!document.documentElement.classList.contains('dark');theme(d);storeLocal('dark',d)};
 const fav=new Set(read('fav',[])), locks=new Set(), rounds=new Map();
 let people,outfits,photos,ready,allRows,loading,active,anchor,manual=false,selected={},comparison=false,tab='studio',category='',broken=new Set();
-const options=(arr,key='')=>Array.from(new Set(arr)).sort((a,b)=>String(a).localeCompare(String(b),'ja',{numeric:true})).map(x=>'<option value="'+esc(x)+'">'+esc(x)+(key==='age'?'歳':'')+'</option>').join('');
+const frameLabel=value=>value==='華奢'?'華奢な骨格':value;
+const options=(arr,key='')=>Array.from(new Set(arr)).sort((a,b)=>String(a).localeCompare(String(b),'ja',{numeric:true})).map(x=>'<option value="'+esc(x)+'">'+esc(key==='body'?frameLabel(x):x)+(key==='age'?'歳':'')+'</option>').join('');
 const props=r=>Object.fromEntries(keys.map(k=>[k,String(r[k])]));
 const available=()=>ready.filter(r=>!broken.has(r.id));
 const looks=id=>available().filter(r=>r.characterId===id);
@@ -102,9 +103,17 @@ function useLook(r){
  choose(r);return true
 }
 function render(){
+ let oldAge=false;
  keys.forEach(k=>{
   const box=$('#p-'+k),b=$('[data-lock="'+k+'"]');
+  box.querySelector('[data-legacy]')?.remove();
   box.value=selected[k]||'';box.disabled=locks.has(k);
+  if(selected[k]&&box.selectedIndex===-1){
+   // Preserve unavailable selections from an older shared link without substituting a different image.
+   const opt=new Option('対象外の'+fields[k],selected[k],false,true);
+   opt.disabled=true;opt.dataset.legacy='1';box.add(opt);
+   if(k==='age')oldAge=true;
+  }
   b.ariaPressed=String(locks.has(k));b.title=fields[k]+(locks.has(k)?'の固定を解除':'を固定');
   b.innerHTML=icon(locks.has(k)?'lock':'open');
  });
@@ -113,7 +122,7 @@ function render(){
  $('#topline').innerHTML='<span class="tag">'+esc(r?r.attribute:'条件を指定')+'</span>'+(manual?'手動カスタマイズ':'完成イラスト');
  $('#name').textContent=r?r.name:'該当する一枚絵なし';
  $('#meta').textContent=r?r.age+'歳　 /　'+r.height+' cm　 /　'+r.occupation+'　 /　結婚'+r.marriageYears+'年目':'選択した属性を保持しています。';
- $('#bio').textContent=r?r.bio:'条件を調整するか、残したい属性を固定してシャッフルしてください。';
+ $('#bio').textContent=oldAge?'以前の年齢条件は対象外です。固定中の場合は鍵を開き、25〜40歳から選んでください。':r?r.bio:'条件を調整するか、残したい属性を固定してシャッフルしてください。';
  $('#star').hidden=!r;$('#star').ariaPressed=String(fav.has(r?.characterId));$('#more').hidden=!r;
  $('#save').disabled=!r;$('#favN').textContent=fav.size;
  const pair=comparison&&other.length>1;
@@ -122,7 +131,8 @@ function render(){
  $('#wear').innerHTML=other.map(a=>btn(a.id,a.scene,icon(a.code)+roles[a.code],a===r&&!pair)).join('')+(other.length>1?btn('compare','衣装を見比べる',icon('compare')+'見比べ',pair):'');
  $('#wear').hidden=!other.length;
  if(r&&other.length<looks(r.characterId).length)$('#wear').insertAdjacentHTML('beforeend','<span class="protected">固定中</span>');
- $('#prompt').value=r?r.prompt:'Original adult married Japanese woman, contemporary Japanese anime, full body head to shoes on pure white, refined lineart and soft cel shading. '+keys.filter(k=>selected[k]).map(k=>fields[k]+'「'+selected[k]+'」').join('、');
+ $('#copy').disabled=oldAge;
+ $('#prompt').value=oldAge?'':r?r.prompt:'Original adult married Japanese woman, aged '+(selected.age||'25 to 40')+' years, moderate waist, large breasts, gently curved waistline, realistic torso width and balanced hips, natural adult proportions, fully clothed, contemporary Japanese anime, full body head to shoes on pure white, refined lineart and soft cel shading. '+keys.filter(k=>k!=='age'&&selected[k]).map(k=>fields[k]+'「'+(k==='body'?frameLabel(selected[k]):selected[k])+'」').join('、');
  const count=eligible().length;
  if(manual){const n=available().filter(a=>passes(a,keys)).length;$('#topline').append(' ・ 一致 '+n+' 枚')}
  $('#hint').textContent=locks.size?(count?'固定 '+locks.size+' 項目 ・ 抽選対象 '+count+' 枚':'固定条件に一致する一枚絵はありません'):'残したい属性は鍵で固定できます。';

@@ -7,7 +7,7 @@ function show(html,zoom=false){
 }
 function detail(c,oid){
  const rows=looks(c.id), r=rows.find(x=>x.id===oid)||rows[0];
- const attrs={'カテゴリー':c.category,'基本情報':c.age+'歳 ・ '+c.height+'cm ・ '+c.body,'職業':c.occupation,'結婚年数':c.marriageYears+'年','性格':c.personality,'輪郭・目元':[c.face,c.eyeShape,c.eyeColor+'の瞳',c.eyebrows].join('、'),'髪':c.hairColor+'の'+c.hair+'、'+c.bangs,'メイク':c.makeup,'表情':r?.expression||c.expression,'装飾':[r?.accessory,c.weddingRing].filter(x=>x&&x!=='結婚指輪').join('、'),'仕草':c.gesture,'口調':c.speech,'意外な一面':c.secret,'好相性':c.compatible.join(' ・ '),'デザイン':c.design};
+ const attrs={'カテゴリー':c.category,'基本情報':c.age+'歳 ・ '+c.height+'cm ・ '+frameLabel(c.body),'シルエット':c.figure,'職業':c.occupation,'結婚年数':c.marriageYears+'年','性格':c.personality,'輪郭・目元':[c.face,c.eyeShape,c.eyeColor+'の瞳',c.eyebrows].join('、'),'髪':c.hairColor+'の'+c.hair+'、'+c.bangs,'メイク':c.makeup,'表情':r?.expression||c.expression,'装飾':[r?.accessory,c.weddingRing].filter(x=>x&&x!=='結婚指輪').join('、'),'仕草':c.gesture,'口調':c.speech,'意外な一面':c.secret,'好相性':c.compatible.join(' ・ '),'デザイン':c.design};
  if(r) Object.assign(attrs,{'コーデ':r.clothing,'足元':r.shoes,'バッグ':r.bag,'持ち物':r.item});
  const dl=Object.entries(attrs).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('');
  show('<div class="detail"><figure>'+(r?imageRow(r)+'<div class="row">'+rows.map(a=>btn(a.id,a.scene,roles[a.code],a===r)).join('')+'</div><button class="primary" id="openChar">作成画面で開く</button>':'<p>イラスト未生成</p>')+'</figure><section><div class="labels"><span class="tag">'+esc(c.attribute)+'</span>'+c.id+'</div><h2>'+esc(c.name)+'</h2><p>'+esc(c.bio)+'</p><blockquote>「'+esc(c.quote)+'」</blockquote><dl>'+dl+'</dl></section></div>');
@@ -25,12 +25,13 @@ function switchTab(t){
  if(t!=='studio'){ $('#listTitle').textContent=t==='fav'?'お気に入り':'キャラクター図鑑';list() }
  scrollTo(0,0);updateURL();
 }
-const filters={attribute:'属性',decade:'年代',occupation:'職業',hair:'髪型'};
+const ageBand=age=>age<30?'25〜29歳':age<35?'30〜34歳':'35〜40歳';
+const filters={attribute:'属性',ageBand:'年齢',occupation:'職業',hair:'髪型'};
 function initAtlas(){
  const cats=['',...new Set(people.map(c=>c.category))];
  $('#cats').innerHTML=cats.map(x=>btn(x,x||'すべて',x||'すべて',!x)).join('');
  $('#filters').innerHTML=Object.entries(filters).map(([k,label])=>{
- const values=k==='decade'?['20代','30代','40代','50代']:k==='attribute'?people.slice(0,50).map(c=>c.attribute):people.map(c=>c[k]);
+ const values=k==='ageBand'?people.map(c=>ageBand(c.age)):k==='attribute'?people.slice(0,50).map(c=>c.attribute):people.map(c=>c[k]);
  return '<select id="filter-'+k+'" aria-label="'+label+'別フィルター"><option value="">すべての'+label+'</option>'+options(values)+'</select>'
  }).join('');
  $('#search').oninput=list; $('#filters').onchange=list;
@@ -49,9 +50,9 @@ function list(){
  all('#cats button').forEach(b=>b.ariaPressed=String(category===b.dataset.act));
  const results=people.filter(c=>{
   if(tab==='fav'&&!fav.has(c.id)||category&&category!==c.category)return false;
-  if(f.decade&&Math.floor(c.age/10)*10+'代'!==f.decade||f.hair&&c.hair!==f.hair||f.occupation&&c.occupation!==f.occupation)return false;
+  if(f.ageBand&&ageBand(c.age)!==f.ageBand||f.hair&&c.hair!==f.hair||f.occupation&&c.occupation!==f.occupation)return false;
   if(f.attribute&&![...c.attribute.split(' × '),c.personality].includes(f.attribute)&&!(people.slice(26,42).some(x=>x.attribute===f.attribute&&x.occupation===c.occupation)))return false;
-  const text=[c.id,c.name,c.name.replace(' ',''),c.attribute,c.personality,c.age+'歳',c.occupation,c.hair,c.hairColor,c.face,c.body,c.eyeColor,c.bio,c.secret,...looks(c.id).map(x=>x.clothing)].join(' ').toLowerCase();
+  const text=[c.id,c.name,c.name.replace(' ',''),c.attribute,c.personality,c.age+'歳',c.occupation,c.hair,c.hairColor,c.face,c.body,c.figure,c.eyeColor,c.bio,c.secret,...looks(c.id).map(x=>x.clothing)].join(' ').toLowerCase();
   return tokens.every(t=>text.includes(t))
  });
  $('#total').textContent=results.length+' 人';
@@ -114,7 +115,7 @@ function bind(){
  };
  $('#copy').onclick=()=>copyValue($('#prompt').value,'プロンプトをコピーしました');
  $('#save').onclick=()=>{const a=document.createElement('a');a.href=active.pic.src;a.download=active.id+'.webp';document.body.append(a);a.click();a.remove()};
- $('#information').onclick=()=>show('<h2>人妻キャラ属性図鑑</h2><p>25〜55歳の架空の既婚女性を描いたオリジナルのキャラクター資料集です。</p><h3>一枚絵をシャッフル</h3><p>表示中の絵から一巡するまで、同じ絵を抽選しません。鍵を閉じると、その項目だけを引き継いで抽選します。候補が一人に限られる場合は同じ人物の別の衣装が続きます。</p><h3>手動カスタマイズ</h3><p>選んだ条件がすべて一致したときだけ完成イラストを表示します。「未固定をクリア」で固定していない項目をまとめて「指定なし」に戻せます。絵がない設定もプロンプトにできます。</p><h3>保存と共有</h3><p>ハートで人物をこのブラウザに保存します。画像保存では表示中の一枚絵を元のWebPで保存します。見比べ中は切り替え前の衣装が対象です。リンクのアイコンで選択と固定の状態をコピーします。</p>');
+ $('#information').onclick=()=>show('<h2>人妻キャラ属性図鑑</h2><p>25〜40歳の架空の既婚女性を描いたオリジナルのキャラクター資料集です。</p><h3>一枚絵をシャッフル</h3><p>表示中の絵から一巡するまで、同じ絵を抽選しません。鍵を閉じると、その項目だけを引き継いで抽選します。候補が一人に限られる場合は同じ人物の別の衣装が続きます。</p><h3>手動カスタマイズ</h3><p>選んだ条件がすべて一致したときだけ完成イラストを表示します。「未固定をクリア」で固定していない項目をまとめて「指定なし」に戻せます。絵がない設定もプロンプトにできます。</p><h3>保存と共有</h3><p>ハートで人物をこのブラウザに保存します。画像保存では表示中の一枚絵を元のWebPで保存します。見比べ中は切り替え前の衣装が対象です。リンクのアイコンで選択と固定の状態をコピーします。</p>');
  document.addEventListener('error',e=>{
   const id=e.target.dataset?.art;if(!id||broken.has(id))return;
   broken.add(id);if(active?.id===id)active=null;render();if(tab!=='studio')list();toast('画像を読み込めませんでした。'+id)
@@ -122,7 +123,8 @@ function bind(){
  window.addEventListener('hashchange',restore)
 }
 async function start(){
- [people,outfits,photos]=window.atlasData||await Promise.all(['characters','outfits','illustrations'].map(async k=>{const res=await fetch('assets/data/'+k+'.json');if(!res.ok)throw Error(k);return res.json()}));
+ [people,outfits,photos]=window.atlasData||await Promise.all(['characters','outfits','illustrations'].map(async k=>{const res=await fetch('assets/data/'+k+'.json?v=2');if(!res.ok)throw Error(k);return res.json()}));
+ if(!window.atlasData)for(const p of photos)p.src+='?v='+p.sha256.slice(0,12);
  const index=new Map(people.map(c=>[c.id,c])),images=new Map(photos.map(p=>[p.id,p]));
  allRows=outfits.map(o=>({...index.get(o.characterId),...o,pic:images.get(o.id)}));
  ready=allRows.filter(r=>r.pic);
