@@ -197,7 +197,7 @@ function render(){
  set('no','No.'+r.characterId.slice(1));
  set('attribute',r.attribute);
  set('name',r.name);
- set('meta',[r.age+'歳',r.height+'cm',r.occupation,'結婚'+r.marriageYears+'年目'].join(' ／ '));
+ set('meta',[r.age+'歳',r.height+'cm',r.occupation,'結婚'+r.marriageYears+'年目'].join('・'));
  set('bio',r.bio);
  $('undo').disabled=!past.length;
  $('wear').replaceChildren(...same.map(a=>{
@@ -214,7 +214,10 @@ function render(){
  $('lens').hidden=comparing;
  const token=++posterToken;
  if(comparing){
-  poster.replaceChildren(...same.map(a=>{const f=el('span','frame');f.append(picture(a,'full'),el('span','frame-name',roles[a.code]));return f}));
+  const frames=el('span','frames'+(same.length===4?' four':''));
+  frames.style.setProperty('--n',same.length);
+  frames.append(...same.map(a=>{const f=el('span','frame');f.append(picture(a,'full'),el('span','frame-name',roles[a.code]));return f}));
+  poster.replaceChildren(frames);
  }else{
   const closeup=poster.classList.contains('closeup'),img=closeup?portrait(r):picture(r,'full'),source=closeup?img.firstChild:img;
   // Keep the last picture up until the new one has loaded.
