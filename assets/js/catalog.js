@@ -300,7 +300,7 @@ function renderPicker(){
   text.append(el('small','',group.length+'枚'));
   b.append(box,text);
   b.setAttribute('aria-pressed',String(active[key]===v));
-  b.onclick=()=>{$('picker').close();if(active[key]!==v){setComparing(false);pickValue(key,v)}};
+  b.onclick=()=>{$('picker').close();if(active[key]!==v){releaseView();pickValue(key,v)}};
   return b;
  }));
  if(!values.length)$('pickerGrid').append(el('p','empty','当てはまる候補がありません。'));

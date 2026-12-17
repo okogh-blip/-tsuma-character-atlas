@@ -103,7 +103,8 @@ let upcoming=null;
 function prepareNext(){
  const next=draw();
  upcoming=next&&{from:active.id,key:lockKey(),next};
- if(next&&!navigator.connection?.saveData)new Image().src=next.pic.src;
+ if(next&&!navigator.connection?.saveData)
+  for(const r of comparing&&locks.has('code')?looks(next.characterId):[next])new Image().src=r.pic.src;
 }
 function shuffle(){
  const ready=upcoming&&upcoming.from===active.id&&upcoming.key===lockKey();
@@ -120,7 +121,9 @@ function choose(r,remember=true){
  render();
 }
 $('undo').onclick=()=>{const last=past.pop();if(last)choose(last,false)};
-$('shuffle').onclick=()=>{setComparing(false);shuffle()};
+// The outfit lock keeps the kind of outfit, and the side-by-side view if open.
+const releaseView=()=>{if(!locks.has('code'))setComparing(false)};
+$('shuffle').onclick=()=>{releaseView();shuffle()};
 
 /* ---------- 条件 ---------- */
 function setupPicks(){
@@ -162,8 +165,25 @@ function renderPicks(){
  $('unlockAll').hidden=!locks.size;
  $('shuffle').disabled=count<2;
  set('hint',count<2?'この条件の絵は1枚だけです。シャッフルするには固定を外してください。':
+  comparing&&locks.has('code')?`見比べる表示のまま、${count}人からシャッフルします。`:
+  locks.size===1&&locks.has('code')?`${roles[active.code]}の${count}枚からシャッフルします。`:
   locks.size?`固定した条件に合う${count}枚からシャッフルします。`:
   `全${count}枚からシャッフルします。残したい条件は「固定」を押してください。`);
+}
+
+$('wearLock').onclick=()=>controls.code.lock.click();
+function renderWearLock(){
+ const held=locks.has('code'),button=$('wearLock');
+ button.innerHTML=icon(held?'lock':'open')+'<span>'+(held?'固定中':'固定')+'</span>';
+ button.setAttribute('aria-pressed',String(held));
+ button.setAttribute('aria-label',(comparing?'見比べる表示':roles[active.code])+'を固定してシャッフル');
+ for(const b of [...$('wear').children,$('compare')]){
+  b.querySelector('.badge')?.remove();
+  if(!held||b.getAttribute('aria-pressed')!=='true')continue;
+  const badge=el('span','badge');
+  badge.innerHTML=icon('lock');
+  b.append(badge);
+ }
 }
 
 /* ---------- 立ち絵 ---------- */
@@ -182,13 +202,13 @@ function render(){
  $('undo').disabled=!past.length;
  $('wear').replaceChildren(...same.map(a=>{
   const b=el('button','',roles[a.code]);
-  b.setAttribute('aria-pressed',String(a===r));
+  b.setAttribute('aria-pressed',String(!comparing&&a===r));
   b.onclick=()=>{setComparing(false);choose(a)};
   return b;
  }));
  $('compare').disabled=same.length<2;
  $('compare').setAttribute('aria-pressed',String(comparing));
- set('compare',comparing?'1人表示':'見比べる');
+ renderWearLock();
  poster.classList.toggle('pair',comparing);
  if(comparing)poster.classList.remove('zoomed');
  $('lens').hidden=comparing;

@@ -103,7 +103,24 @@ const server=http.createServer((req,res)=>{
   assert(await p.locator('.option').count()>0);await p.locator('.option[aria-pressed=false]').first().tap();await p.waitForTimeout(150);
   assert(!(await p.evaluate(()=>$('picker').open)));await p.tap('#unlockAll');
   await p.tap('#compare');assert.equal(await p.locator('.frame img').count(),4);await p.tap('#wear button:nth-child(1)');assert.equal(await p.evaluate(()=>active.code),'home');
-  await p.tap('#lens');assert.equal(await p.locator('#poster .crop').count(),1);await p.tap('#lens');
+  // The outfit lock keeps the outfit, or the side-by-side view, while people change.
+  assert.deepEqual(await p.evaluate(()=>{
+   const bad=[];
+   for(const code of Object.keys(roles)){
+    locks.clear();setComparing(false);choose(rows.find(r=>r.code===code));rounds.clear();upcoming=null;
+    $('wearLock').click();
+    const total=rows.filter(r=>r.code===code).length,seen=new Set([active.id]);
+    for(let i=1;i<total;i++){$('shuffle').click();seen.add(active.id);if(active.code!==code||comparing)bad.push(code)}
+    if(seen.size!==total)bad.push([code,seen.size]);
+    const badges=[...document.querySelectorAll('.stage-actions .badge')].map(b=>b.parentNode.textContent);if(badges.join()!==roles[code])bad.push(badges);
+    $('compare').click();let last=active.characterId;
+    for(let i=0;i<20;i++){$('shuffle').click();if(!comparing||document.querySelectorAll('.frame').length!==4||active.characterId===last)bad.push('compare '+code);last=active.characterId}
+    if(document.querySelector('.stage-actions .badge').parentNode.id!=='compare'||!location.hash.includes('compare=1')||!location.hash.includes('lock=code'))bad.push('mark');
+    $('unlockAll').click();$('shuffle').click();if(comparing)bad.push('released');
+   }
+   return bad;
+  }),[]);
+  await p.tap('#lens');await p.waitForSelector('#poster .crop');await p.tap('#lens');
   const [download]=await Promise.all([p.waitForEvent('download'),p.tap('#save')]);
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(await download.path())).digest('hex'),await p.evaluate(()=>active.pic.sha256));
   await p.tap('#more');const id=await p.evaluate(()=>active.id);

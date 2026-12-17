@@ -118,11 +118,25 @@ h1{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:700;letter
 #lens .glass svg{width:14px;height:14px}
 #lens[aria-pressed=true]{width:auto;aspect-ratio:auto;min-height:44px;border-radius:12px;padding:0 14px;font-size:13px;color:#72243d}
 .poster.zoomed~:is(#lens,#star),.poster.pair~:is(#no,#star){display:none}
+.stage{container-type:inline-size}
 .stage-actions{display:flex;gap:6px}
 #wear{display:flex;flex:1;gap:3px;min-width:0;background:#ffffffb8;border-radius:12px;padding:3px}
 #wear button,#compare{min-height:40px;padding:0 1px;white-space:nowrap;border:0;border-radius:9px;background:none;color:#58383b;font-size:13px;line-height:1.25}
 #wear button{flex:1;min-width:0}
-#compare{min-height:46px;padding:0 13px;border-radius:12px;background:#ffffffb8}
+#compare{min-height:46px;padding:0 12px;border-radius:12px;background:#ffffffb8}
+#wearLock{flex:none;display:grid;place-content:center;justify-items:center;gap:1px;width:50px;min-height:46px;padding:0;border:0;border-radius:12px;background:#ffffffb8;color:#58383b;font-size:11px;line-height:1.2}
+#wearLock svg{width:17px;height:17px}
+#wearLock[aria-pressed=true]{background:#88354c;color:#fff}
+:is(#wear button,#compare){position:relative}
+/* 固定中のボタンに付く小さな錠 */
+.badge{position:absolute;right:3px;top:3px}
+.badge svg{width:11px;height:11px;stroke-width:2.6}
+@container (max-width:334px){
+ .stage-actions{flex-wrap:wrap}
+ #wear{flex:1 0 100%}
+ #compare{flex:1}
+ #wearLock{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+}
 :is(#wear button,#compare)[aria-pressed=true]{background:#88354c;color:#fff}
 .editor{min-width:0;align-self:center;padding:clamp(20px,3vw,40px)}
 #attribute{color:var(--accent);font-size:13px;font-weight:600}
@@ -219,8 +233,6 @@ body:has(#atlas[hidden]) footer{display:none}
  .top>.wrap{gap:12px}
  h1{font-size:19px}
  .views button{padding:0 11px}
- #wear button,#compare{font-size:12px}
- #compare{padding:0 8px}
 }
 
 /* ---------- スマホ ---------- */
@@ -267,8 +279,8 @@ body:has(#atlas[hidden]) footer{display:none}
  .poster{flex:none;min-height:0;height:clamp(280px,calc(100svh - 352px),560px)}
  .poster.zoomed{min-height:0;height:78svh}
  #lens{width:104px}
- #wear button,#compare{font-size:13px}
- #compare{padding:0 11px}
+ #wear button,#compare{font-size:12px}
+ #compare{padding:0 8px}
  .editor{padding:12px 12px 20px}
  .editor h2{font-size:22px}
  .picks-head{margin-top:8px}
