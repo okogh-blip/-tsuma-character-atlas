@@ -4,7 +4,7 @@
 
 [公開版を開く](https://okogh-blip.github.io/-tsuma-character-atlas/)
 
-豊かなバストとゆるやかな腰のラインを共通の特徴にし、身長や骨格、全身の肉付きには個人差を持たせています。生成プロンプトには `moderate waist, large breasts` を入れています。
+豊かなバストと自然にくびれた細めのウエストを共通の特徴にし、身長や骨格、全身の肉付きには個人差を持たせています。生成プロンプトには `large bust, natural small waist` を入れています。
 
 ## 使い方
 
@@ -25,6 +25,7 @@
 - assets/data/characters.json にプロフィール、assets/data/outfits.json に衣装別の設定と生成プロンプト、assets/data/illustrations.json に表示可能な画像のパス、寸法、顔の中心、SHA-256を記録します。IDは T001_daily などの形式です。各コーデは頭から靴まで一緒に描いた1点です。パーツの合成処理はありません。
 - assets/generation-log.json には制作対象ごとに ready、pending、failed のいずれかを記録します。追加制作は未生成・失敗のIDだけを対象にし、生成済みのIDは再生成しません。修正が必要な場合は tools/adjust.json の omit にIDと理由を追加し、確認後に対象だけ差し替えてください。
 - tools/cast*.txt、tools/stories.txt、tools/mix-profiles.txt と tools/mix.py は人物設定の生成元です。追加分の設定を変更する場合は先にこれらを更新してください。tools/adjust.json は照合後の補正データです。登録済み画像はファイルのハッシュでも検証します。
+- 水野紗季の日常着（T001_daily）は体型の基準となる原画を可逆圧縮したWebPです。tools/adjust.json の singleImages に登録した個別の原画は、シートを再処理する際にもハッシュを検証して保持します。
 - 作業用の元シートは配布物に含めていません。手元の完成シートから再開する場合、python tools/cut.py シートのディレクトリ で白い余白に沿って分離します。基本の01〜25は各2人×3着、m01〜m25は各4人×2着、w01〜w03は順に仕事着6・6・3点を使います。画像処理にNumPy、SciPy、Pillow、ImageMagickが必要です。
 - python tools/build.py で定義からJSONとログを作り、python tools/pack.py で親ディレクトリへ単体版とZIPを出力します。node tools/check.cjs ../tsuma-atlas.html で静的配信と単体版を検証できます。`node tools/check.cjs --live` で公開版と手元の画像の一致も検証できます。PlaywrightとChromiumを使用します。実行環境に合わせてCHROMEで実行ファイルを指定できます。
 

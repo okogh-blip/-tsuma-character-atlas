@@ -132,7 +132,7 @@ function render(){
  $('#wear').hidden=!other.length;
  if(r&&other.length<looks(r.characterId).length)$('#wear').insertAdjacentHTML('beforeend','<span class="protected">固定中</span>');
  $('#copy').disabled=oldAge;
- $('#prompt').value=oldAge?'':r?r.prompt:'Original adult married Japanese woman, aged '+(selected.age||'25 to 40')+' years, moderate waist, large breasts, gently curved waistline, realistic torso width and balanced hips, natural adult proportions, fully clothed, contemporary Japanese anime, full body head to shoes on pure white, refined lineart and soft cel shading. '+keys.filter(k=>k!=='age'&&selected[k]).map(k=>fields[k]+'「'+(k==='body'?frameLabel(selected[k]):selected[k])+'」').join('、');
+ $('#prompt').value=oldAge?'':r?r.prompt:'Original adult married Japanese woman, aged '+(selected.age||'25 to 40')+' years, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed, contemporary Japanese anime, full body head to shoes on pure white, refined lineart and soft cel shading. '+keys.filter(k=>k!=='age'&&selected[k]).map(k=>fields[k]+'「'+(k==='body'?frameLabel(selected[k]):selected[k])+'」').join('、');
  const count=eligible().length;
  if(manual){const n=available().filter(a=>passes(a,keys)).length;$('#topline').append(' ・ 一致 '+n+' 枚')}
  $('#hint').textContent=locks.size?(count?'固定 '+locks.size+' 項目 ・ 抽選対象 '+count+' 枚':'固定条件に一致する一枚絵はありません'):'残したい属性は鍵で固定できます。';

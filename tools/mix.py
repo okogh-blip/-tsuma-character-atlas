@@ -1,8 +1,8 @@
 from pathlib import Path
 import json
 root=Path(__file__).resolve().parents[1]
-FIGURE_PROMPT='moderate waist, large breasts, gently curved waistline, realistic torso width and balanced hips, natural adult proportions, fully clothed'
-FIGURE_LABEL='自然なくびれのある標準的なウエストと豊かなバスト'
+FIGURE_PROMPT='large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed'
+FIGURE_LABEL='豊かなバストと自然にくびれた細めのウエスト'
 def cast():
  return [line.split('|') for name in ('cast','cast2') for line in (root/f'tools/{name}.txt').read_text().splitlines()]
 def people():

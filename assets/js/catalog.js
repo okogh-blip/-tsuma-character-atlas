@@ -123,7 +123,7 @@ function bind(){
  window.addEventListener('hashchange',restore)
 }
 async function start(){
- [people,outfits,photos]=window.atlasData||await Promise.all(['characters','outfits','illustrations'].map(async k=>{const res=await fetch('assets/data/'+k+'.json?v=2');if(!res.ok)throw Error(k);return res.json()}));
+ [people,outfits,photos]=window.atlasData||await Promise.all(['characters','outfits','illustrations'].map(async k=>{const res=await fetch('assets/data/'+k+'.json?v=3');if(!res.ok)throw Error(k);return res.json()}));
  if(!window.atlasData)for(const p of photos)p.src+='?v='+p.sha256.slice(0,12);
  const index=new Map(people.map(c=>[c.id,c])),images=new Map(photos.map(p=>[p.id,p]));
  allRows=outfits.map(o=>({...index.get(o.characterId),...o,pic:images.get(o.id)}));

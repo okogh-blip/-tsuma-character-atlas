@@ -23,8 +23,11 @@ const server=http.createServer((req,res)=>{
  await p.waitForTimeout(400);await p.screenshot({path:'../scratch/desktop.png',fullPage:true});
  const count=await p.evaluate(()=>ready.length);
  console.log('Ready:',count);assert.equal(count,365);
+ assert.equal(await p.evaluate(()=>active.id),'T001_daily');
+ assert.deepEqual(await p.evaluate(()=>[active.pic.width,active.pic.height]),[778,2020]);
+ assert(await p.evaluate(()=>people.every(c=>c.figure==='豊かなバストと自然にくびれた細めのウエスト')));
  assert.deepEqual(await p.locator('#p-age option').evaluateAll(items=>items.slice(1).map(o=>Number(o.value))),Array.from({length:16},(_,i)=>i+25));
- assert(await p.evaluate(()=>people.length===150&&[...people,...ready].every(c=>c.age>=25&&c.age<=40&&c.prompt.includes('moderate waist, large breasts')&&c.prompt.includes(c.age+'歳'))));
+ assert(await p.evaluate(()=>people.length===150&&[...people,...ready].every(c=>c.age>=25&&c.age<=40&&c.prompt.includes('large bust, natural small waist')&&c.prompt.includes(c.age+'歳'))));
  assert.deepEqual(await p.evaluate(()=>photos.map(p=>p.sha256)),JSON.parse(fs.readFileSync('assets/data/illustrations.json')).map(p=>p.sha256));
  assert.equal(await p.locator('#picks select').count(),11);
  const loaded=await p.evaluate(async()=>{
@@ -67,7 +70,7 @@ const server=http.createServer((req,res)=>{
  assert.equal(await p.inputValue('#p-age'),age);assert.equal(await p.inputValue('#p-hair'),'');
  await p.click('#reset');await p.selectOption('#p-age',{index:1});await p.selectOption('#p-clothing','くすみピンクのカシュクールワンピース');
  assert.equal(await p.locator('#art img').count(),0);
- assert.match(await p.inputValue('#prompt'),/aged 25 years, moderate waist, large breasts/);
+ assert.match(await p.inputValue('#prompt'),/aged 25 years, large bust, natural small waist/);
  await p.click('[data-lock=age]');await p.click('[data-lock=clothing]');assert(await p.isDisabled('#shuffle'));
  await p.reload();await p.waitForSelector('#art .empty');assert(await p.isDisabled('#shuffle'));
  await p.click('#reset');

@@ -6,6 +6,16 @@ from scipy import ndimage as nd
 from concurrent.futures import ThreadPoolExecutor
 from mix import root
 D=root/'assets'
+# Preserve whole illustrations supplied separately from the multi-character sheets.
+singles=json.loads((root/'tools/adjust.json').read_text()).get('singleImages',{})
+def standalone(ident,path):
+ meta=singles[ident]
+ target=D/path
+ digest=hashlib.sha256(target.read_bytes()).hexdigest()
+ if digest!=meta['sha256']:raise ValueError(f'Unexpected standalone illustration: {ident}')
+ with Image.open(target) as im: im.load();ww,hh=im.size
+ return dict(id=ident,src='assets/'+str(path),width=ww,height=hh,focus=meta['focus'],flags=[],source='standalone',sha256=digest)
+
 S=Path(sys.argv[1] if len(sys.argv)>1 else '../scratch/sheets')
 def boundary(m,center,rad):
  start,end=max(0,int(center-rad)),min(m.shape[1],int(center+rad))
@@ -55,6 +65,9 @@ def split(p):
    ident='T%03d_%s'%(cid,code)
    group='mix' if mix else ('characters' if code=='daily' else 'outfits')
    path=Path('images',group,ident+'.webp')
+   if ident in singles:
+    results.append(standalone(ident,path))
+    continue
    lo,hi=bounds[col:col+2]
    mask=adj & (gx>=lo[:,None]) & (gx<hi[:,None])
    sy,sx=np.where(mask)
