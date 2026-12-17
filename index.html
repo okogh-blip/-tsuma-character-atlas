@@ -1,49 +1,105 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf7f4"><link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffefd"><link rel="icon" href="data:,">
 <title>人妻キャラ属性図鑑</title>
-<link href="assets/css/style.css" rel="stylesheet">
-<link href="assets/css/responsive.css" rel="stylesheet">
+<link href="assets/css/style.css?v=4" rel="stylesheet">
 </head>
 <body>
-<header><div class="wrap mast">
-<h1><svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M24 42C19 37 12 35 3 36V13Q17 12 24 23Q31 12 45 13V36Q33 35 24 42Z"/><path d="M24 38C18 31 14 31 8 30V7Q18 8 24 20Q30 8 40 7V30Q31 31 24 38ZM24 20V41"/><path d="M24 14C14 5 19 0 24 5C29 0 34 5 24 14Z" fill="currentColor" stroke="none"/></svg>人妻キャラ属性図鑑</h1>
-<nav><button data-tab="studio" aria-pressed="true"><i data-i="pen"></i>キャラ作成</button><button data-tab="atlas"><i data-i="grid"></i>図鑑</button><button data-tab="fav"><i data-i="heart"></i>お気に入り<span id="favN">0</span></button></nav>
-<button class="icon" id="dark" aria-label="ダークモード"></button>
+<header class="top"><div class="wrap">
+  <h1><svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M24 42C19 37 12 35 3 36V13Q17 12 24 23Q31 12 45 13V36Q33 35 24 42Z"/><path d="M24 38C18 31 14 31 8 30V7Q18 8 24 20Q30 8 40 7V30Q31 31 24 38ZM24 20V41"/><path d="M24 14C14 5 19 0 24 5C29 0 34 5 24 14Z" fill="currentColor" stroke="none"/></svg>人妻キャラ属性図鑑</h1>
+  <nav class="views" aria-label="画面の切り替え">
+    <button type="button" data-tab="atlas"><i data-i="grid"></i>図鑑</button>
+    <button type="button" data-tab="studio"><i data-i="shuffle"></i>シャッフル</button>
+    <button type="button" data-tab="fav"><i data-i="heart"></i><span>お気に入り<b id="favN" hidden></b></span></button>
+  </nav>
+  <div class="top-tools"><button type="button" class="icon plain" id="information" aria-label="この図鑑について"><i data-i="info"></i></button><button type="button" class="icon plain" id="dark" aria-label="ダークモード"></button></div>
 </div></header>
-<main class="wrap">
-<section id="studio">
-<div class="board">
-<section class="gallery" aria-label="イラスト">
-<div id="picture">
-<div class="ident" id="no"></div><button class="icon" id="star" title="お気に入り" aria-label="お気に入り"><i data-i="heart"></i></button>
-<div id="art"></div><div id="zoomBox"></div>
-</div>
-<div id="wear"></div>
+<main>
+<section id="atlas" aria-label="図鑑" hidden>
+  <div class="finder"><div class="wrap">
+    <div class="finder-row">
+      <div class="searchbox"><i data-i="search"></i><input type="search" id="search" enterkeyhint="search" autocomplete="off" placeholder="名前・職業・髪" aria-label="キーワード検索"><button type="button" class="icon plain" id="clearSearch" aria-label="検索を消す" hidden><i data-i="x"></i></button></div>
+      <label class="wear-pick"><span>服装</span><select id="listWear"><option value="daily">日常着</option><option value="home">自宅</option><option value="dress">おめかし</option><option value="work">仕事着</option></select></label>
+    </div>
+    <div class="chips-row"><button type="button" class="chip" id="filterOpen" aria-haspopup="dialog"><i data-i="sliders"></i>絞り込み<b id="filterN" hidden></b></button><div class="chips" id="cats" role="group" aria-label="分類で絞り込む"></div></div>
+  </div></div>
+  <div class="wrap">
+    <div class="list-head"><p id="total" role="status"></p><div class="segment" role="group" aria-label="一覧の見せ方"><button type="button" data-look="body">全身</button><button type="button" data-look="face">顔</button></div></div>
+    <div class="chips applied" id="applied"></div>
+    <div id="cards"></div>
+  </div>
 </section>
-<section class="editor">
-<div class="profile"><div id="topline"></div><div class="nameRow"><h2 id="name">読み込み中…</h2><button id="more" class="text">詳細を見る<i data-i="right"></i></button></div>
-<p id="meta"></p><p id="bio"></p></div>
-<div class="line"><h3><i data-i="sliders"></i>手動カスタマイズ</h3><div class="mini"><button class="text" id="unset" title="固定していない属性を指定なしにする">未固定をクリア</button><button class="text" id="reset"><i data-i="reset"></i>リセット</button></div></div>
-<div id="picks"></div>
-<div class="actions"><button class="primary" id="shuffle"><i data-i="shuffle"></i>一枚絵をシャッフル</button><button id="save"><i data-i="download"></i>画像保存</button><button class="icon" id="share" title="共有URLをコピー" aria-label="共有URLをコピー"><i data-i="link"></i></button></div>
-<div class="hint"><i data-i="lock"></i><span id="hint" role="status"></span></div>
-</section>
-</div>
-<details id="generator"><summary><i data-i="code"></i>画像生成プロンプト<i data-i="down"></i></summary><textarea id="prompt" readonly rows="6" aria-label="画像生成プロンプト"></textarea><button id="copy"><i data-i="copy"></i>プロンプトをコピー</button></details>
-</section>
-<section id="atlas" hidden>
-<div class="nameRow"><h2 id="listTitle"></h2><span id="total"></span></div>
-<div class="toolbar"><label id="query"><i data-i="search"></i><input type="search" placeholder="名前・属性・キーワードで検索" id="search" aria-label="キーワード検索"></label><button id="clear">条件をクリア</button></div>
-<div id="cats"></div><div id="filters"></div><div id="cards"></div>
-</section>
-<p role="alert" id="error" hidden></p>
+<section id="studio" aria-label="シャッフル" hidden><div class="wrap"><div class="mix">
+  <div class="stage">
+    <div class="stage-view">
+      <button type="button" class="poster" id="poster" aria-label="立ち絵を拡大"></button>
+      <span id="no"></span>
+      <button type="button" class="icon heart-button" id="star" aria-label="お気に入り" aria-pressed="false"><i data-i="heart"></i></button>
+      <button type="button" id="lens" aria-label="顔を拡大" aria-pressed="false"></button>
+    </div>
+    <div class="stage-actions"><div id="wear" role="group" aria-label="服装の切り替え"></div><button type="button" id="compare" aria-pressed="false">見比べる</button></div>
+  </div>
+  <div class="editor">
+    <p id="attribute"></p>
+    <h2 id="name" aria-live="polite">読み込み中…</h2>
+    <p id="meta"></p><p id="bio"></p>
+    <div class="picks-head"><h3>条件を選ぶ</h3><button type="button" class="text" id="unlockAll" hidden>固定をすべて外す</button></div>
+    <div class="picks" id="picks"></div>
+    <details class="more" id="moreBox"><summary>ほかの条件</summary><div class="picks" id="morePicks"></div></details>
+    <p id="hint" role="status"></p>
+    <div class="quick"><button type="button" id="save"><i data-i="download"></i>画像を保存</button><button type="button" id="share"><i data-i="link"></i>リンクをコピー</button></div>
+    <div class="mix-bar"><button type="button" class="icon" id="undo" aria-label="ひとつ前の絵に戻る" disabled><i data-i="undo"></i></button><button type="button" class="primary" id="shuffle"><i data-i="shuffle"></i>シャッフル</button><button type="button" id="more">詳細・プロンプト</button></div>
+  </div>
+</div></div></section>
+<p class="wrap" role="alert" id="error" hidden></p>
 </main>
-<footer class="wrap"><span id="stats"></span><button id="information" class="text">図鑑について</button></footer>
-<dialog id="modal"><button class="icon" id="close" aria-label="閉じる"><i data-i="x"></i></button><section id="content"></section></dialog>
+<footer><div class="wrap" id="stats"></div></footer>
+
+<dialog id="detail" class="sheet" aria-labelledby="detailName">
+  <div class="sheet-head">
+    <div class="sheet-title"><div id="detailMeta"></div><h2 id="detailName"></h2></div>
+    <button type="button" class="icon plain heart-button" id="detailStar" aria-label="お気に入り" aria-pressed="false"><i data-i="heart"></i></button>
+    <button type="button" class="icon plain" id="prevChar" aria-label="前のキャラクター"><i data-i="left"></i></button>
+    <button type="button" class="icon plain" id="nextChar" aria-label="次のキャラクター"><i data-i="right"></i></button>
+    <button type="button" class="icon plain" data-close aria-label="詳細を閉じる"><i data-i="x"></i></button>
+  </div>
+  <div class="sheet-body" id="detailScroll"><div class="detail-body">
+    <div class="detail-visual"><div id="detailFrame"><img id="detailImage" alt=""><button type="button" class="icon" id="detailZoom" aria-label="立ち絵を拡大"><i data-i="expand"></i></button></div><div class="tabs" id="tabs" role="tablist" aria-label="服装"></div></div>
+    <div class="detail-info">
+      <p class="speech" id="detailQuote"></p><p id="detailBio"></p><div class="tags" id="detailTags"></div>
+      <div id="outfitPanel" role="tabpanel"></div>
+      <h3>画像生成プロンプト</h3><textarea id="prompt" readonly rows="6" aria-label="画像生成プロンプト"></textarea>
+      <div class="quick"><button type="button" id="detailSave"><i data-i="download"></i>画像を保存</button><button type="button" id="detailShare"><i data-i="link"></i>リンクをコピー</button></div>
+      <div id="profile"></div>
+    </div>
+  </div></div>
+  <div class="sheet-bar"><button type="button" class="primary" id="copy" aria-live="polite">プロンプトをコピー</button><button type="button" id="openStudio">シャッフルで使う</button></div>
+</dialog>
+
+<dialog id="picker" class="sheet" aria-labelledby="pickerTitle">
+  <div class="sheet-head"><div class="sheet-title"><h2 id="pickerTitle"></h2><div id="pickerNote" role="status"></div></div><button type="button" class="icon plain" data-close aria-label="選択を閉じる"><i data-i="x"></i></button></div>
+  <div class="picker-tools" id="pickerTools"><div class="searchbox"><i data-i="search"></i><input type="search" id="pickerSearch" enterkeyhint="search" autocomplete="off" placeholder="候補を検索" aria-label="候補を検索"></div><div class="chips" id="pickerChips" role="group" aria-label="服装の種類で絞り込む"></div></div>
+  <div class="sheet-body" id="pickerScroll"><div class="picker-grid" id="pickerGrid"></div></div>
+</dialog>
+
+<dialog id="filterSheet" class="sheet low" aria-labelledby="filterTitle">
+  <div class="sheet-head"><div class="sheet-title"><h2 id="filterTitle">絞り込み</h2></div><button type="button" class="icon plain" data-close aria-label="絞り込みを閉じる"><i data-i="x"></i></button></div>
+  <div class="sheet-body"><div class="filters" id="filters"></div></div>
+  <div class="sheet-bar"><button type="button" id="clear">条件をクリア</button><button type="button" class="primary" data-close id="filterDone"></button></div>
+</dialog>
+
+<dialog id="info" class="sheet low" aria-labelledby="infoTitle">
+  <div class="sheet-head"><div class="sheet-title"><h2 id="infoTitle">人妻キャラ属性図鑑</h2></div><button type="button" class="icon plain" data-close aria-label="説明を閉じる"><i data-i="x"></i></button></div>
+  <div class="sheet-body"><div class="prose" id="infoBody">
+    <p>25〜40歳の架空の既婚女性を描いた、オリジナルのキャラクター資料集です。</p>
+    <h3>図鑑</h3><p>カードを押すと詳細が開きます。「服装」を変えると、全員の服がまとめて切り替わります。</p>
+    <h3>シャッフル</h3><p>一巡するまで同じ絵は出ません。残したい条件は「固定」を押してください。条件を変えると、その条件に合い、ほかの条件がいちばん近い絵に切り替わります。</p>
+    <h3>お気に入り</h3><p>ハートを押した人物を、この端末のブラウザに保存します。</p>
+  </div></div>
+</dialog>
 <div id="toast" role="status" hidden></div>
-<script src="assets/js/app.js?v=3"></script>
-<script src="assets/js/catalog.js?v=3"></script>
+<script src="assets/js/app.js?v=4"></script>
+<script src="assets/js/catalog.js?v=4"></script>
 </body></html>
