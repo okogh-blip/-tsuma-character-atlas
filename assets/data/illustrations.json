@@ -4886,5 +4886,89 @@
     "sha256": "ce6d6e532aa6eacd22886b89ed7354360baf6c4d280bbdcf603aff04f6c84bfc",
     "characterId": "T160",
     "outfitId": "T160_work"
+  },
+  {
+    "id": "T001_work",
+    "src": "assets/images/outfits/T001_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "cd06d1a6896e71d6e841c8bad007963c7a80d248cd1b5bfd11a308586b836738",
+    "characterId": "T001",
+    "outfitId": "T001_work"
+  },
+  {
+    "id": "T002_work",
+    "src": "assets/images/outfits/T002_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "12cdeef9fb83692b9dc0e540c8f02666d64dd87033bef4f43e17727f7fc7ec8b",
+    "characterId": "T002",
+    "outfitId": "T002_work"
+  },
+  {
+    "id": "T003_work",
+    "src": "assets/images/outfits/T003_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "c8d72173c7d5f76e06b0189747bf1f949fff24f3d89249b541fe475a4dffd525",
+    "characterId": "T003",
+    "outfitId": "T003_work"
+  },
+  {
+    "id": "T005_work",
+    "src": "assets/images/outfits/T005_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "c6dac2272f43c367bffd8170beedc88506d5d4a88c5c4f7b46db3756aeacbe42",
+    "characterId": "T005",
+    "outfitId": "T005_work"
+  },
+  {
+    "id": "T006_work",
+    "src": "assets/images/outfits/T006_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "ae6e5eaf3cc8c1b3f8a409216047a029492751d2ed0393bbcaf0bee9ad249a2d",
+    "characterId": "T006",
+    "outfitId": "T006_work"
+  },
+  {
+    "id": "T007_work",
+    "src": "assets/images/outfits/T007_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "54f69a43b448de26351a22604b56457fb0e77b73c74a79f70c05b7b18ee3ad3b",
+    "characterId": "T007",
+    "outfitId": "T007_work"
+  },
+  {
+    "id": "T008_work",
+    "src": "assets/images/outfits/T008_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "cf29a166763dd3ad28b0d02eba818b096bce7f3a292f7310c98242039938c5c7",
+    "characterId": "T008",
+    "outfitId": "T008_work"
   }
 ]
