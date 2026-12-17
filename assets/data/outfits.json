@@ -8945,5 +8945,19 @@
     "expression": "微笑み",
     "accessory": "結婚指輪",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 29歳、155cm、小柄、美容師。性格は「気の強い姉御肌」。丸顔、つり目、グレーの瞳、直線眉、栗色のショート、軽い前髪、ナチュラルメイク、自信の笑み、左手薬指に細い結婚指輪。 日常着。"
+  },
+  {
+    "id": "T004_work",
+    "characterId": "T004",
+    "code": "work",
+    "scene": "仕事着",
+    "clothing": "仕事着のコーデ",
+    "type": "ワンピース",
+    "shoes": "パンプス",
+    "bag": "なし",
+    "item": "",
+    "expression": "微笑み",
+    "accessory": "結婚指輪",
+    "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 35歳、173cm、長身、建築士。性格は「クールビューティー」。シャープ、切れ長、グレーの瞳、直線眉、黒髪のストレートロング、センター分け、ナチュラルメイク、澄まし顔、左手薬指に細い結婚指輪。 仕事着。"
   }
 ]

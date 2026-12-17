@@ -7694,5 +7694,17 @@
     "sha256": "dcf34ff48aa62623f9ce4d581628e21db5675e675192602849277bc1d5e68c2d",
     "characterId": "T150",
     "outfitId": "T150_daily"
+  },
+  {
+    "id": "T004_work",
+    "src": "assets/images/outfits/T004_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "318eb6db64babbf8cdfc38df1ac750ee740f72ade3243a143c69ee9b2386cb93",
+    "characterId": "T004",
+    "outfitId": "T004_work"
   }
 ]
