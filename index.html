@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7f4"><link rel="icon" href="data:,">
+<title>人妻キャラ属性図鑑</title>
+<link href="assets/css/style.css" rel="stylesheet">
+<link href="assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+<header><div class="wrap mast">
+<h1><svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M24 42C19 37 12 35 3 36V13Q17 12 24 23Q31 12 45 13V36Q33 35 24 42Z"/><path d="M24 38C18 31 14 31 8 30V7Q18 8 24 20Q30 8 40 7V30Q31 31 24 38ZM24 20V41"/><path d="M24 14C14 5 19 0 24 5C29 0 34 5 24 14Z" fill="currentColor" stroke="none"/></svg>人妻キャラ属性図鑑</h1>
+<nav><button data-tab="studio" aria-pressed="true"><i data-i="pen"></i>キャラ作成</button><button data-tab="atlas"><i data-i="grid"></i>図鑑</button><button data-tab="fav"><i data-i="heart"></i>お気に入り<span id="favN">0</span></button></nav>
+<button class="icon" id="dark" aria-label="ダークモード"></button>
+</div></header>
+<main class="wrap">
+<section id="studio">
+<div class="board">
+<section class="gallery" aria-label="イラスト">
+<div id="picture">
+<div class="ident" id="no"></div><button class="icon" id="star" title="お気に入り" aria-label="お気に入り"><i data-i="heart"></i></button>
+<div id="art"></div><div id="zoomBox"></div>
+</div>
+<div id="wear"></div>
+</section>
+<section class="editor">
+<div class="profile"><div id="topline"></div><div class="nameRow"><h2 id="name">読み込み中…</h2><button id="more" class="text">詳細を見る<i data-i="right"></i></button></div>
+<p id="meta"></p><p id="bio"></p></div>
+<div class="line"><h3><i data-i="sliders"></i>手動カスタマイズ</h3><div class="mini"><button class="text" id="unset" title="固定していない属性を指定なしにする">未固定をクリア</button><button class="text" id="reset"><i data-i="reset"></i>リセット</button></div></div>
+<div id="picks"></div>
+<div class="actions"><button class="primary" id="shuffle"><i data-i="shuffle"></i>一枚絵をシャッフル</button><button id="save"><i data-i="download"></i>画像保存</button><button class="icon" id="share" title="共有URLをコピー" aria-label="共有URLをコピー"><i data-i="link"></i></button></div>
+<div class="hint"><i data-i="lock"></i><span id="hint" role="status"></span></div>
+</section>
+</div>
+<details id="generator"><summary><i data-i="code"></i>画像生成プロンプト<i data-i="down"></i></summary><textarea id="prompt" readonly rows="6" aria-label="画像生成プロンプト"></textarea><button id="copy"><i data-i="copy"></i>プロンプトをコピー</button></details>
+</section>
+<section id="atlas" hidden>
+<div class="nameRow"><h2 id="listTitle"></h2><span id="total"></span></div>
+<div class="toolbar"><label id="query"><i data-i="search"></i><input type="search" placeholder="名前・属性・キーワードで検索" id="search" aria-label="キーワード検索"></label><button id="clear">条件をクリア</button></div>
+<div id="cats"></div><div id="filters"></div><div id="cards"></div>
+</section>
+<p role="alert" id="error" hidden></p>
+</main>
+<footer class="wrap"><span id="stats"></span><button id="information" class="text">図鑑について</button></footer>
+<dialog id="modal"><button class="icon" id="close" aria-label="閉じる"><i data-i="x"></i></button><section id="content"></section></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/catalog.js"></script>
+</body></html>
