@@ -6399,7 +6399,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。清楚で上品×ピアノ講師。",
     "prompt": "Original adult married Japanese woman, 32 years old, ピアノ講師, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. ダークブラウンのハーフアップ、茶の瞳、パールピアス。くすみピンクのカシュクールロングワンピース、ベージュのパンプス。",
     "outfits": [
-      "T151_daily"
+      "T151_home",
+      "T151_daily",
+      "T151_dress",
+      "T151_work"
     ]
   },
   {
@@ -6437,7 +6440,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。甘え上手×雑貨店員。",
     "prompt": "Original adult married Japanese woman, 27 years old, 雑貨店員, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 栗色のゆるふわロング、茶の瞳、リボンのヘアクリップ。クリーム色のニットと花柄スカート、ローファー。",
     "outfits": [
-      "T152_daily"
+      "T152_home",
+      "T152_daily",
+      "T152_dress",
+      "T152_work"
     ]
   },
   {
@@ -6475,7 +6481,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。世話焼き×食堂店主。",
     "prompt": "Original adult married Japanese woman, 36 years old, 食堂店主, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 黒髪のお団子、黒の瞳、小さなフープピアス。エプロンドレスとカーディガン、スニーカー。",
     "outfits": [
-      "T153_daily"
+      "T153_home",
+      "T153_daily",
+      "T153_dress",
+      "T153_work"
     ]
   },
   {
@@ -6513,7 +6522,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。ミステリアス×調香師。",
     "prompt": "Original adult married Japanese woman, 37 years old, 調香師, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 黒のロングウェーブ、深紫の瞳、香水瓶のペンダント。深紫のロングワンピース、黒のパンプス。",
     "outfits": [
-      "T154_daily"
+      "T154_home",
+      "T154_daily",
+      "T154_dress",
+      "T154_work"
     ]
   },
   {
@@ -6551,7 +6563,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。スポーティー×陸上コーチ。",
     "prompt": "Original adult married Japanese woman, 31 years old, 陸上コーチ, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 茶色のポニーテール、茶の瞳、スポーツウォッチ。ジャージ風ジャケットとレギンス、ランニングシューズ。",
     "outfits": [
-      "T155_daily"
+      "T155_home",
+      "T155_daily",
+      "T155_dress",
+      "T155_work"
     ]
   },
   {
@@ -6589,7 +6604,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。おっとり天然×陶芸家。",
     "prompt": "Original adult married Japanese woman, 39 years old, 陶芸家, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. ゆるい三つ編み、茶の瞳、陶器のイヤリング。生成りのリネンワンピース、サンダル。",
     "outfits": [
-      "T156_daily"
+      "T156_home",
+      "T156_daily",
+      "T156_dress",
+      "T156_work"
     ]
   },
   {
@@ -6627,7 +6645,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。気の強い姉御肌×自動車整備士。",
     "prompt": "Original adult married Japanese woman, 40 years old, 自動車整備士, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 黒のショートボブ、黒の瞳、シルバーピアス。つなぎ風ジャンプスーツ、ワークブーツ。",
     "outfits": [
-      "T157_daily"
+      "T157_home",
+      "T157_daily",
+      "T157_dress",
+      "T157_work"
     ]
   },
   {
@@ -6665,7 +6686,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。内気で控えめ×校正者。",
     "prompt": "Original adult married Japanese woman, 29 years old, 校正者, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 黒のストレートロング、黒の瞳、細いネックレス。グレーのカーディガンとロングスカート、フラットシューズ。",
     "outfits": [
-      "T158_daily"
+      "T158_home",
+      "T158_daily",
+      "T158_dress",
+      "T158_work"
     ]
   },
   {
@@ -6703,7 +6727,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。天真爛漫×旅行プランナー。",
     "prompt": "Original adult married Japanese woman, 30 years old, 旅行プランナー, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 明るい茶色のウェーブ、茶の瞳、ターコイズのピアス。白シャツとカラフルなスカート、サンダル。",
     "outfits": [
-      "T159_daily"
+      "T159_home",
+      "T159_daily",
+      "T159_dress",
+      "T159_work"
     ]
   },
   {
@@ -6741,7 +6768,10 @@
     "design": "仕様（very large bust / natural small waist / 元の絵柄）で生成した作例。眼鏡の知的美人×翻訳家。",
     "prompt": "Original adult married Japanese woman, 36 years old, 翻訳家, very large bust, natural small waist, 元の絵柄（繊細な線画、柔らかいアニメ塗り＋厚塗り、大きな瞳、白背景、全身立ち絵）, wedding ring on left hand, fully clothed, elegant adult design. 黒のロングストレート、黒の瞳、眼鏡とパールピアス。ネイビーのシャツワンピース、パンプス。",
     "outfits": [
-      "T160_daily"
+      "T160_home",
+      "T160_daily",
+      "T160_dress",
+      "T160_work"
     ]
   }
 ]
