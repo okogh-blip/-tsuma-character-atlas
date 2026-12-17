@@ -12,7 +12,7 @@
 
 ## 配置と検証
 
-このフォルダの中身を新しいリポジトリのルートに配置し、GitHub Pagesの配信元をmainブランチのルートに指定できる構成です。パスは相対指定で、ビルドもサーバー処理も不要です。ZIP内のindex.htmlはJSONを取得するためHTTP配信が必要です。オフラインで使う場合は個別配布のtsuma-atlas.htmlをブラウザで開いてください。
+このリポジトリ（`-tsuma-character-atlas`）をGitHub Pagesで配信する場合は、配信元に `main` ブランチの `/ (root)` を指定します。パスは相対指定で、ビルドもサーバー処理も不要です。ZIP内のindex.htmlはJSONを取得するためHTTP配信が必要です。オフラインで使う場合は個別配布のtsuma-atlas.htmlをブラウザで開いてください。
 
 参照元は [character-atlas](https://github.com/okogh-blip/character-atlas/tree/50819668d6921778f6ad40e8ffedce07e9355ee7) です。立ち絵、表情の拡大、属性の選択と固定、衣装比較の操作を参考にしました。元の図鑑とは独立しており、画像の読み込みや書き込みを共有しません。
 
