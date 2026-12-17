@@ -4348,7 +4348,9 @@
     "design": "面長にタレ目。ハーフアップのシルエットと微笑みで「おっとり天然」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 39歳、171cm、長身、花屋。性格は「おっとり天然」。面長、タレ目、琥珀の瞳、緩やかなアーチ眉、赤茶のハーフアップ、流し前髪、ナチュラルメイク、微笑み、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T099_home",
       "T099_daily",
+      "T099_dress",
       "T099_work"
     ]
   },
@@ -4390,7 +4392,9 @@
     "design": "丸顔に丸い目。お団子のシルエットと笑顔で「天真爛漫」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 29歳、155cm、小柄、医師。性格は「天真爛漫」。丸顔、丸い目、グレーの瞳、緩やかなアーチ眉、ミルクティーベージュのお団子、流し前髪、ナチュラルメイク、笑顔、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T100_home",
       "T100_daily",
+      "T100_dress",
       "T100_work"
     ]
   },
@@ -4432,6 +4436,8 @@
     "design": "シャープにタレ目。ボブのシルエットと困り顔で「心配性」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 39歳、168cm、スポーツ体型、カフェ店主。性格は「心配性」。シャープ、タレ目、茶の瞳、緩やかなアーチ眉、オリーブブラウンのボブ、軽い前髪、ナチュラルメイク、困り顔、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T101_home",
+      "T101_daily",
       "T101_dress",
       "T101_work"
     ]
@@ -4474,6 +4480,8 @@
     "design": "面長に切れ長。カールボブのシルエットと澄まし顔で「クールビューティー」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 33歳、173cm、長身、図書館司書。性格は「クールビューティー」。面長、切れ長、黒の瞳、直線眉、アッシュブラウンのカールボブ、流し前髪、ナチュラルメイク、澄まし顔、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T102_home",
+      "T102_daily",
       "T102_dress",
       "T102_work"
     ]
@@ -4516,6 +4524,8 @@
     "design": "丸顔に猫目。ストレートロングのシルエットといたずら顔で「いたずら好き」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 30歳、161cm、ふくよか、料理研究家。性格は「いたずら好き」。丸顔、猫目、ヘーゼルの瞳、緩やかなアーチ眉、グレージュのストレートロング、センター分け、ナチュラルメイク、いたずら顔、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T103_home",
+      "T103_daily",
       "T103_dress",
       "T103_work"
     ]
@@ -4558,6 +4568,8 @@
     "design": "卵型に笑い目。ゆるウェーブのシルエットと笑顔で「お茶目で親しみやすい」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 29歳、162cm、健康的、トレーナー。性格は「お茶目で親しみやすい」。卵型、笑い目、琥珀の瞳、緩やかなアーチ眉、黒髪のゆるウェーブ、流し前髪、ナチュラルメイク、笑顔、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T104_home",
+      "T104_daily",
       "T104_dress",
       "T104_work"
     ]
@@ -4600,6 +4612,8 @@
     "design": "卵型に優しい目元。サイド編みのシルエットと笑顔で「世話焼き」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 33歳、163cm、健康的、美容師。性格は「世話焼き」。卵型、優しい目元、グレーの瞳、緩やかなアーチ眉、栗色のサイド編み、流し前髪、ナチュラルメイク、笑顔、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T105_home",
+      "T105_daily",
       "T105_dress",
       "T105_work"
     ]
@@ -4642,6 +4656,8 @@
     "design": "シャープに切れ長。ショートのシルエットと真剣で「真面目で几帳面」を表現。",
     "prompt": "Contemporary 2020s Japanese anime and manga character illustration. Original adult married Japanese woman, large bust, natural small waist, balanced adult proportions, soft natural curves, realistic fabric drape, fully clothed. Age-appropriate mature facial features, finely detailed expressive eyes, natural proportions and anatomy, distinct silhouette, refined clean lineart, dynamic line weight, individual strands of hair, soft cel shading, subtle gradients, fabric texture, natural folds, upper left lighting. Personality-driven full body standing pose from head to shoes, pure white background, no lettering. 29歳、167cm、スポーツ体型、イラストレーター。性格は「真面目で几帳面」。シャープ、切れ長、茶の瞳、直線眉、ダークブラウンのショート、軽い前髪、ナチュラルメイク、真剣、左手薬指に細い結婚指輪。",
     "outfits": [
+      "T106_home",
+      "T106_daily",
       "T106_dress",
       "T106_work"
     ]
