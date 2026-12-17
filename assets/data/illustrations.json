@@ -4970,5 +4970,101 @@
     "sha256": "cf29a166763dd3ad28b0d02eba818b096bce7f3a292f7310c98242039938c5c7",
     "characterId": "T008",
     "outfitId": "T008_work"
+  },
+  {
+    "id": "T009_work",
+    "src": "assets/images/outfits/T009_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "ed34f332f78f77f2d2c14a51384e2f8bceee1dcc10f18b49ec0964c84bb040f7",
+    "characterId": "T009",
+    "outfitId": "T009_work"
+  },
+  {
+    "id": "T010_work",
+    "src": "assets/images/outfits/T010_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "216d2cb1859b404297dbad1cf387a1a645ed8b1b82d618c7b3c76967d993227c",
+    "characterId": "T010",
+    "outfitId": "T010_work"
+  },
+  {
+    "id": "T011_work",
+    "src": "assets/images/outfits/T011_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "daca79bb0b4eb4c2cf38451b54eab0ab874c5e01dd59a0a21abf761d6ff8c492",
+    "characterId": "T011",
+    "outfitId": "T011_work"
+  },
+  {
+    "id": "T012_work",
+    "src": "assets/images/outfits/T012_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "d78849f57b4b25c44ed6db00d1030d4e538f3c9ed871bf1aea834c48419a4fe5",
+    "characterId": "T012",
+    "outfitId": "T012_work"
+  },
+  {
+    "id": "T013_work",
+    "src": "assets/images/outfits/T013_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "bb98ab3ec8c7010dc5ec2097038e4e72152acced362e5e7a86f9e7d631ab7add",
+    "characterId": "T013",
+    "outfitId": "T013_work"
+  },
+  {
+    "id": "T014_work",
+    "src": "assets/images/outfits/T014_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "5fd62af379a03c029fe670e3376fd6edeb1b3b95a6367039e6fb1ac9a11def9a",
+    "characterId": "T014",
+    "outfitId": "T014_work"
+  },
+  {
+    "id": "T015_work",
+    "src": "assets/images/outfits/T015_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "ed4a14dbb345e9e46593de06d8f25d8db5aead5d216ed532df925319e16e9c63",
+    "characterId": "T015",
+    "outfitId": "T015_work"
+  },
+  {
+    "id": "T016_work",
+    "src": "assets/images/outfits/T016_work.webp",
+    "width": 512,
+    "height": 1472,
+    "focus": 50,
+    "flags": [],
+    "source": "standalone",
+    "sha256": "86323c7022620a43e3eb84312fd0664a75d5a0a08d1fe291beb4463d9df5300e",
+    "characterId": "T016",
+    "outfitId": "T016_work"
   }
 ]
