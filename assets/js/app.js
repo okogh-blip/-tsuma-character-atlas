@@ -236,14 +236,13 @@ function render(){
 function renderLens(){
  const close=$('poster').classList.contains('closeup'),lens=$('lens');
  lens.setAttribute('aria-pressed',String(close));
- lens.setAttribute('aria-label',close?'全身に戻る':'顔を拡大');
+ lens.setAttribute('aria-label','顔');
  if(close){lens.textContent='全身に戻る';return}
  const glass=el('span','glass');
- glass.innerHTML=icon('zoom');
- lens.replaceChildren(portrait(active),glass);
+ lens.replaceChildren(portrait(active));
 }
 function setCloseup(on){$('poster').classList.toggle('closeup',on);$('poster').classList.remove('zoomed')}
-$('lens').onclick=()=>{setCloseup(!$('poster').classList.contains('closeup'));render()};
+$('lens').onclick=null;/* 顔アップ拡大は廃止：右下の丸い顔表示のみ */
 $('poster').onclick=()=>{
  const poster=$('poster');
  if(comparing)return;
