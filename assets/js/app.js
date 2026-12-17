@@ -214,10 +214,8 @@ function render(){
  $('lens').hidden=comparing;
  const token=++posterToken;
  if(comparing){
-  poster.style.gridTemplateColumns=`repeat(${same.length},minmax(0,1fr))`;
   poster.replaceChildren(...same.map(a=>{const f=el('span','frame');f.append(picture(a,'full'),el('span','frame-name',roles[a.code]));return f}));
  }else{
-  poster.style.gridTemplateColumns='';
   const closeup=poster.classList.contains('closeup'),img=closeup?portrait(r):picture(r,'full'),source=closeup?img.firstChild:img;
   // Keep the last picture up until the new one has loaded.
   const show=()=>{if(token===posterToken)poster.replaceChildren(img)};

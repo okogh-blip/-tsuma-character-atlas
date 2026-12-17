@@ -71,7 +71,7 @@ h1{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:700;letter
 .applied .chip{background:var(--tint);border-color:transparent;color:var(--accent)}
 .applied svg{width:13px;height:13px}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:16px;padding-bottom:40px}
-.card{position:relative;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow);scroll-margin:130px 0 90px;content-visibility:auto;contain-intrinsic-size:auto 340px}
+.card{position:relative;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow);scroll-margin:130px 0 90px}
 .cover{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:inherit;text-align:left;font-weight:400}
 .cover:focus-visible{outline-offset:-4px}
 .figure{position:relative;display:block;flex:none;width:100%;aspect-ratio:3/4;overflow:hidden;background:#fff;border-bottom:3px solid var(--tone)}
@@ -79,11 +79,10 @@ h1{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:700;letter
 .crop{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#fff;border-radius:inherit}
 .crop img{position:absolute;top:0;left:50%;height:430%;max-width:none;transform:translateX(var(--fx))}
 #cards.face{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
-#cards.face .card{contain-intrinsic-size:auto 170px}
 #cards.face .figure{aspect-ratio:1}
 .info{display:block;padding:9px 12px 12px}
 .info b{display:block;font:700 17px/1.35 var(--serif)}
-.info span,.info small{display:block;font-size:12px;line-height:1.5}
+.info span,.info small{display:block;font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .info span{color:var(--accent);font-weight:600}
 .info small{color:var(--muted)}
 #cards.face .info{padding:7px 9px 9px}
@@ -101,16 +100,17 @@ h1{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:700;letter
  background:radial-gradient(#a0647120 .8px,transparent .95px) 0 0/12px 12px,linear-gradient(130deg,#f4e2e1,#f6eee7 74%,#eedad8)}
 .dark .stage{background:#45353a}
 .stage-view{position:relative;flex:1;display:flex;flex-direction:column}
-.poster{position:relative;flex:1;width:100%;min-height:340px;padding:0;border:0;border-radius:14px;background:#fff;overflow:hidden;cursor:zoom-in;color:#58383b}
-.poster .full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding-block:2%}
+.poster{position:relative;flex:1;contain:size;width:100%;min-height:340px;padding:0;border:0;border-radius:14px;background:#fff;overflow:hidden;cursor:zoom-in;color:#58383b}
+/* 縦横比の違う絵でも人物の大きさと位置が変わらないよう、高さを基準に収める */
+.poster .full{position:absolute;inset:0;margin:auto;width:100%;height:min(100%,calc(100cqw / .49));object-fit:contain;padding-block:2%}
 .poster.zoomed{min-height:76svh}
 .poster:is(.zoomed,.closeup){cursor:zoom-out}
 .poster .crop{position:absolute;inset:0}
 .poster .crop img{height:300%}
-.poster.pair{display:grid;gap:4px;padding:8px 8px 0;cursor:default}
-.frame{position:relative;min-height:0}
-.frame .full{height:calc(100% - 28px)}
-.frame-name{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;font-weight:600}
+.poster.pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:center;gap:4px;padding:8px;cursor:default}
+.frame{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;min-width:0}
+.frame .full{position:static;justify-self:start;margin:0 0 0 50%;transform:translateX(-50%);width:auto;max-width:none;height:calc((100cqw - 28px) / 1.52);padding:0;mix-blend-mode:multiply}
+.frame-name{font-size:12px;line-height:1.3;font-weight:600;white-space:nowrap}
 #no{position:absolute;left:14px;top:10px;color:#8d615d;font:italic 16px var(--serif);pointer-events:none}
 #star{position:absolute;right:8px;top:8px;background:#fff;border-color:#f0dedc}
 #lens{position:absolute;right:8px;bottom:8px;width:min(30%,128px);min-height:0;aspect-ratio:1;padding:0;border:3px solid #fff;border-radius:50%;background:#fff;box-shadow:0 2px 13px #4d202532}
@@ -138,11 +138,13 @@ h1{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:700;letter
  #wearLock{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
 }
 :is(#wear button,#compare)[aria-pressed=true]{background:#88354c;color:#fff}
-.editor{min-width:0;align-self:center;padding:clamp(20px,3vw,40px)}
+/* 人物ごとの文字量で下のボタンが動かないよう、上端と各行の高さを決めておく */
+.editor{min-width:0;padding:clamp(14px,calc(50dvh - 340px),110px) clamp(20px,3vw,40px) 20px}
+:is(#attribute,#name,#meta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #attribute{color:var(--accent);font-size:13px;font-weight:600}
 .editor h2{font-size:clamp(24px,2.5vw,32px);letter-spacing:.03em}
 #meta{font-size:14px}
-#bio{font-size:14px;color:var(--muted);margin-top:4px}
+#bio{height:3.3em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:14px;color:var(--muted);margin-top:4px}
 .picks-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:14px}
 h3{font-size:15px}
 .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
@@ -164,7 +166,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"＋";color:var(--muted)}
 [open]>summary:after{content:"－"}
 .more .picks{padding-bottom:14px}
-#hint{margin-top:10px;font-size:13px;color:var(--muted)}
+#hint{min-height:1.65em;margin-top:10px;font-size:13px;color:var(--muted)}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .quick button{display:flex;align-items:center;gap:6px;font-size:13px}
 .quick svg{width:17px;height:17px;color:var(--accent)}
@@ -206,7 +208,7 @@ textarea{display:block;width:100%;resize:vertical;padding:12px;border:1px solid 
 #picker{width:min(820px,calc(100% - 40px));height:min(760px,calc(100dvh - 40px))}
 .picker-tools{flex:none;display:grid;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line)}
 .picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;padding:14px 20px calc(24px + env(safe-area-inset-bottom))}
-.option{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:10px 6px;font-size:13px;line-height:1.4;text-align:center;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 130px}
+.option{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:10px 6px;font-size:13px;line-height:1.4;text-align:center;overflow-wrap:anywhere}
 .option>span:last-child{text-wrap:balance}
 .option small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
 .option .pick-thumb{width:76px;height:76px}
@@ -224,12 +226,17 @@ footer{border-top:1px solid var(--line);padding-block:18px;font-size:12px;color:
 body:has(#atlas[hidden]) footer{display:none}
 
 /* 画面の高さいっぱいに立ち絵を見せる */
-@media(min-width:721px){.mix{min-height:min(calc(100dvh - 112px),1150px)}}
+@media(min-width:721px){
+ .mix{min-height:min(calc(100dvh - 112px),1150px)}
+ #detail{height:min(940px,calc(100dvh - 40px))}
+}
 
 /* ---------- タブレット ---------- */
 @media(max-width:1050px){
  #cards{grid-template-columns:repeat(auto-fill,minmax(156px,1fr))}
  .picks{grid-template-columns:minmax(0,1fr)}
+ .mix{grid-template-columns:minmax(0,48%) minmax(0,1fr)}
+ #hint{min-height:3.3em}
  .top>.wrap{gap:12px}
  h1{font-size:19px}
  .views button{padding:0 11px}
@@ -255,20 +262,19 @@ body:has(#atlas[hidden]) footer{display:none}
  .list-head{padding-block:7px}
  #total{font-size:12px}
  #cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:24px}
- .card{border-radius:11px;scroll-margin:130px 0 80px;contain-intrinsic-size:auto 240px}
+ .card{border-radius:11px;scroll-margin:130px 0 80px}
  .figure{aspect-ratio:2/3}
  .figure>img{height:145%}
  .info{padding:6px 7px 8px}
  .info b{font-size:14px}
- .info span{font-size:10.5px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .info span{min-height:2.8em;white-space:normal;font-size:10.5px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
  .info small{display:none}
  .like{width:40px;min-height:40px;right:0;top:0}
  .like>svg{width:27px;height:27px}
  #cards.face{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
- #cards.face .card{contain-intrinsic-size:auto 120px}
  #cards.face .info{padding:4px 5px 6px}
  #cards.face .info b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #cards.face .info span{font-size:10px;display:block}
+ #cards.face .info span{min-height:0;font-size:10px;display:block;white-space:nowrap}
  #cards.face .like:not([aria-pressed=true]){display:none}
  #cards.face .like{pointer-events:none}
 
@@ -308,6 +314,8 @@ body:has(#atlas[hidden]) footer{display:none}
  #toast{bottom:calc(var(--nav) + var(--bar) + 12px)}
 }
 @media(max-width:350px){
+ #bio{height:4.95em;-webkit-line-clamp:3}
+ #hint{min-height:4.95em}
  h1{font-size:16px}
  .wear-pick>span{display:none}
  .wear-pick{padding-left:6px}

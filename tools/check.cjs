@@ -103,6 +103,22 @@ const server=http.createServer((req,res)=>{
   assert(await p.locator('.option').count()>0);await p.locator('.option[aria-pressed=false]').first().tap();await p.waitForTimeout(150);
   assert(!(await p.evaluate(()=>$('picker').open)));await p.tap('#unlockAll');
   await p.tap('#compare');assert.equal(await p.locator('.frame img').count(),4);await p.tap('#wear button:nth-child(1)');assert.equal(await p.evaluate(()=>active.code),'home');
+  // No control may move, whatever the picture, its text or its size.
+  for(const [width,height] of [[390,844],[820,1106],[1440,900]]){
+   await p.setViewportSize({width,height});
+   assert.deepEqual(await p.evaluate(()=>{
+    const spots=[];
+    for(const r of rows)for(const pair of [false,true]){
+     setComparing(pair);choose(r);
+     [...$('wear').children,...document.querySelectorAll('#poster,#compare,#wearLock,#attribute,#name,#meta,#bio,.pick,#hint,#save,#undo,#shuffle,#more')].forEach((e,i)=>{
+      const b=e.getBoundingClientRect();(spots[i]??={name:e.id||e.textContent,at:new Set()}).at.add([b.x,b.y,b.width,b.height].map(Math.round).join());
+     });
+    }
+    setComparing(false);render();
+    return spots.filter(s=>s.at.size>1).map(s=>s.name);
+   }),[],'moved at '+width);
+  }
+  await p.setViewportSize({width:390,height:844});
   // The outfit lock keeps the outfit, or the side-by-side view, while people change.
   assert.deepEqual(await p.evaluate(()=>{
    const bad=[];
